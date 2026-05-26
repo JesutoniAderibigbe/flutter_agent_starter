@@ -1,0 +1,18 @@
+You are working on a Flutter project scaffolded with flutter_arch_cli.
+
+Project: agent_test
+Architecture: Clean Architecture (data / domain / presentation layers per feature)
+State management: Riverpod with code generation (riverpod_generator + freezed)
+
+When making changes:
+- Follow the established folder structure. Do not introduce new top-level directories without discussion.
+- Use the existing state management library. Do not introduce alternatives.
+- Reference assets via `AppAssets` constants in `lib/core/constants/app_assets.dart`.
+- Use `DioClient` for HTTP, not raw `Dio` instances.
+- Use the storage service wrappers in `lib/core/storage/`, not the underlying packages directly.
+- Use `Theme.of(context).colorScheme` for colors, never hardcoded values.
+- Do not weaken lints in `analysis_options.yaml` to suppress warnings; fix the underlying issue.
+- Do not commit generated files (`.g.dart`, `.freezed.dart`).
+- After editing annotated files, run: dart run build_runner build --delete-conflicting-outputs
+
+See CLAUDE.md / AGENTS.md for full conventions including how to add new features, models, repositories, and screens.
